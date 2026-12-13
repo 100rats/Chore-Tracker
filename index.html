@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page settings for text encoding, mobile sizing, and the browser tab title. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roommate Chore Divider</title>
+
+    <!-- Load the page layout and button styles. -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="buttons.css">
+
+    <!-- defer lets main.js run after the browser has read the HTML. -->
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <!-- Site title and navigation. The current-page class highlights the active link. -->
+    <header>
+        <h1>Roommate Chore Divider</h1>
+        <nav>
+            <a class="current-page" href="index.html">Weekly Assignments</a>
+            <a href="chores.html">Manage Chores</a>
+            <a href="roommates.html">Manage Roommates</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- showWeekly() replaces the loading text with the weekly summary. -->
+        <section class="page-heading">
+            <h2>This Week's Assignments</h2>
+            <p id="weekly-summary">Loading assignments…</p>
+        </section>
+
+        <!-- These links jump to the add and remove forms on the roommates page. -->
+        <div class="action-buttons">
+            <a class="add-button action-link" href="roommates.html#add-roommate">Add Roommate</a>
+            <a class="remove-button action-link" href="roommates.html#remove-roommate">Remove Roommate</a>
+        </div>
+
+        <!-- main.js displays success or error messages here. -->
+        <div id="message" role="status"></div>
+
+        <!-- showWeekly() adds one card here per roommate, with their points and chores. -->
+        <section class="assignment-list" id="assignments" aria-label="Weekly assignments"></section>
+
+        <!-- Explanation of how the tracker uses points to assign chores. -->
+        <section class="note">
+            <h2>How points work</h2>
+            <p>Chores with a higher point value take more time or effort. When the list changes, completed chores stay with their roommate if possible. The highest-point chores left to assign go first to whoever has the fewest points.</p>
+        </section>
+    </main>
+
+    <!-- Site name at the bottom of the page. -->
+    <footer>
+        <p>Roommate Chore Divider</p>
+    </footer>
+</body>
+</html>

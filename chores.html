@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page settings for text encoding, mobile sizing, and the browser tab title. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Chores | Roommate Chore Divider</title>
+
+    <!-- Load the page layout and button styles. -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="buttons.css">
+
+    <!-- defer lets main.js run after the browser has read the HTML. -->
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <!-- Site title and navigation. The current-page class highlights Manage Chores. -->
+    <header>
+        <h1>Roommate Chore Divider</h1>
+        <nav>
+            <a href="index.html">Weekly Assignments</a>
+            <a class="current-page" href="chores.html">Manage Chores</a>
+            <a href="roommates.html">Manage Roommates</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page heading and instructions for adding chores. -->
+        <section class="page-heading">
+            <h2>Manage Chores</h2>
+            <p>Add chores and choose how many points each one is worth.</p>
+        </section>
+
+        <!-- main.js displays success or error messages here. -->
+        <div id="message" role="status"></div>
+
+        <!-- connectForm() in main.js uses the chore-form ID to handle submissions. -->
+        <section class="content-section" id="add-chore">
+            <h2>Add a Chore</h2>
+            <form id="chore-form">
+                <!-- The label's for attribute matches the input ID. required prevents an empty submission. -->
+                <label for="chore-name">Chore name:</label>
+                <input class="text-input" type="text" id="chore-name" name="name" required>
+
+                <!-- The dropdown provides five fixed choices. main.js reads the selected value using the name "points". -->
+                <label for="chore-points">Point value:</label>
+                <select class="text-input" id="chore-points" name="points">
+                    <option value="1">1 point</option>
+                    <option value="2">2 points</option>
+                    <option value="3">3 points</option>
+                    <option value="4">4 points</option>
+                    <option value="5">5 points</option>
+                </select>
+
+                <!-- Submitting the form tells main.js to send the name and points to POST /chore. -->
+                <input class="add-button" type="submit" value="Add Chore">
+            </form>
+        </section>
+
+        <!-- Current chores and their assignments. -->
+        <section class="content-section" id="remove-chore">
+            <h2>Current Chores</h2>
+
+            <!-- showChores() replaces the loading text with the total points or an empty-list message. -->
+            <p id="chore-summary">Loading chores…</p>
+            <table>
+                <!-- These column headings stay the same as chores are added or removed. -->
+                <thead>
+                    <tr><th>Chore</th><th>Point Value</th><th>Assigned To</th><th>Action</th></tr>
+                </thead>
+
+                <!-- showChores() adds one row per chore, including its roommate dropdown and Remove button. -->
+                <tbody id="chore-rows"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Site name at the bottom of the page. -->
+    <footer>
+        <p>Roommate Chore Divider</p>
+    </footer>
+</body>
+</html>

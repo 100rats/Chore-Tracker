@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page settings for text encoding, mobile sizing, and the browser tab title. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Roommates | Roommate Chore Divider</title>
+
+    <!-- Load the page layout and button styles. -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="buttons.css">
+
+    <!-- defer lets main.js run after the browser has read the HTML. -->
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <!-- Site title and navigation. The current-page class highlights Manage Roommates. -->
+    <header>
+        <h1>Roommate Chore Divider</h1>
+        <nav>
+            <a href="index.html">Weekly Assignments</a>
+            <a href="chores.html">Manage Chores</a>
+            <a class="current-page" href="roommates.html">Manage Roommates</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page heading and a short description of what users can do here. -->
+        <section class="page-heading">
+            <h2>Manage Roommates</h2>
+            <p>Add or remove the people who share chores in your household.</p>
+        </section>
+
+        <!-- These links jump to the matching form sections on this page. -->
+        <div class="action-buttons">
+            <a class="add-button action-link" href="#add-roommate">Add Roommate</a>
+            <a class="remove-button action-link" href="#remove-roommate">Remove Roommate</a>
+        </div>
+
+        <!-- main.js displays success or error messages here. -->
+        <div id="message" role="status"></div>
+
+        <section class="content-section">
+            <h2>Current Roommates</h2>
+            <table>
+                <!-- The table headings are part of the HTML. -->
+                <thead>
+                    <tr><th>Name</th><th>Weekly Points</th></tr>
+                </thead>
+
+                <!-- showRoommates() adds one row here per person with their name and total assigned points. -->
+                <tbody id="roommate-rows"></tbody>
+            </table>
+        </section>
+
+        <!-- When this form is submitted, main.js reads the typed name and sends POST /roommate. -->
+        <section class="content-section" id="add-roommate">
+            <h2>Add a Roommate</h2>
+            <form id="roommate-form">
+                <label for="roommate-name">Roommate name:</label>
+                <input class="text-input" type="text" id="roommate-name" name="name" required>
+                <input class="add-button" type="submit" value="Add Roommate">
+            </form>
+        </section>
+
+        <!-- When this form is submitted, main.js sends a DELETE request for the selected name. -->
+        <section class="content-section" id="remove-roommate">
+            <h2>Remove a Roommate</h2>
+            <form id="remove-roommate-form">
+                <!-- showRoommates() fills this dropdown with names from the server. -->
+                <label for="roommate-to-remove">Choose a roommate:</label>
+                <select class="text-input" id="roommate-to-remove" name="name" required></select>
+
+                <!-- The button starts disabled. showRoommates() enables it when the list has at least one roommate. -->
+                <input class="remove-button" type="submit" id="remove-roommate-button" value="Remove Roommate" disabled>
+            </form>
+        </section>
+    </main>
+
+    <!-- Site name at the bottom of the page. -->
+    <footer>
+        <p>Roommate Chore Divider</p>
+    </footer>
+</body>
+</html>

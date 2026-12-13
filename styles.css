@@ -1,0 +1,253 @@
+/* Whole page */
+body {
+    margin: 0;
+    background-color: #f2f2f2;
+    color: #333333;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+/* Site header */
+header {
+    padding: 20px;
+    background-color: #7228ea;
+    color: white;
+}
+
+/* Site title inside the header */
+header h1 {
+    margin-top: 0;
+}
+
+/* Navigation bar */
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Links in the navigation bar */
+nav a {
+    margin: 5px;
+    padding: 10px;
+    background-color: #5a1eb4;
+    color: white;
+}
+
+/* Navigation link for the current page */
+nav a.current-page {
+    background-color: white;
+    color: #5a1eb4;
+}
+
+/* Navigation link under the pointer */
+nav a:hover {
+    background-color: #e7dcfa;
+    color: #333333;
+}
+
+/* Main content area */
+main {
+    width: 85%;
+    margin: 20px auto;
+}
+
+/* Page heading, content sections, roommate cards, and points note */
+.page-heading,
+.content-section,
+.assignment-card,
+.note {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #cccccc;
+    background-color: white;
+}
+
+/* Titles in the page heading, content sections, and points note */
+.page-heading h2,
+.content-section h2,
+.note h2 {
+    margin-top: 0;
+    color: #5a1eb4;
+}
+
+/* Container for the Add and Remove Roommate links */
+.action-buttons {
+    margin-bottom: 20px;
+}
+
+/* Individual links styled as buttons */
+.action-link {
+    display: inline-block;
+    height: auto;
+    padding: 10px 0;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Container for all roommate assignment cards */
+.assignment-list {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Individual roommate card */
+.assignment-card {
+    width: 42%;
+    text-align: left;
+}
+
+/* Text in roommate cards and table cells */
+.assignment-card,
+td {
+    overflow-wrap: anywhere;
+}
+
+/* Roommate name and points heading */
+.assignment-card h2 {
+    color: #5a1eb4;
+}
+
+/* Chore list inside a roommate card */
+.assignment-card ul {
+    padding-left: 22px;
+}
+
+/* Individual chore in the list */
+.assignment-card li {
+    margin-bottom: 10px;
+}
+
+/* Chore text next to a checked checkbox */
+.assignment-card input:checked + span {
+    text-decoration: line-through;
+}
+
+/* Status message when it contains text */
+#message:not(:empty) {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* “How points work” note */
+.note {
+    background-color: #eee7fa;
+}
+
+/* All forms */
+form {
+    margin-top: 15px;
+}
+
+/* Labels for inputs, dropdowns, and checkboxes */
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+/* Name fields and form dropdowns */
+.text-input {
+    width: 70%;
+    padding: 8px;
+    border: 1px solid #999999;
+}
+
+/* Add and Remove buttons and links */
+.add-button,
+.remove-button {
+    margin-top: 15px;
+}
+
+/* Chore and roommate tables */
+table {
+    width: 100%;
+}
+
+/* Table headings and data cells */
+th,
+td {
+    padding: 8px;
+    border: 1px solid #cccccc;
+    text-align: left;
+}
+
+/* Table headings */
+th {
+    background-color: #eee7fa;
+}
+
+/* Page footer */
+footer {
+    padding: 12px;
+    background-color: #dddddd;
+    color: #444444;
+}
+
+/* Site name inside the footer */
+footer p {
+    margin: 0;
+}
+
+/* Row containing a chore label and its roommate dropdown */
+.assignment-card li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Checkbox label inside a roommate card */
+.assignment-card label {
+    margin: 0;
+}
+
+/* Dropdown for assigning a chore to a roommate */
+.assign-select {
+    padding: 5px;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    background-color: white;
+}
+
+/* Remove button inside a table cell */
+td .remove-button {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Screens 650px wide or smaller */
+@media screen and (max-width: 650px) {
+    /* Main content area */
+    main {
+        width: 92%;
+    }
+
+    /* Navigation bar */
+    nav {
+        flex-direction: column;
+    }
+
+    /* Container for all roommate cards */
+    .assignment-list {
+        flex-direction: column;
+    }
+
+    /* Individual roommate card */
+    .assignment-card {
+        width: 85%;
+    }
+
+    /* Name fields and form dropdowns */
+    .text-input {
+        width: 85%;
+    }
+
+    /* Remove button inside a table cell */
+    td .remove-button {
+        width: auto;
+        padding: 0 12px;
+    }
+}
